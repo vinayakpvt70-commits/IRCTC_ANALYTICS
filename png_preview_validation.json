@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "scope": "Static data previews generated from pipeline metrics; not Power BI screenshots.",
+  "dimensions": [
+    2400,
+    1500
+  ],
+  "source_metrics_sha256": "8bf2446ffdb0a37df8f702b1268f5a4e0dd593bdaf324fdaf56ca0af513c1257",
+  "repeated_users": 199,
+  "text_items_checked": 295,
+  "files": [
+    {
+      "path": "images/booking_overview.png",
+      "sha256": "5cdd847bfb2ad6bc576d1df0ad04c1e55d556b95407fcbc67ebfad47fd7c6255",
+      "bytes": 253006
+    },
+    {
+      "path": "images/routes_customers.png",
+      "sha256": "be6c9ef9d3c70fd09f8467914a1e4a8e3c8b5b879eed9327be6483e810ecb2a0",
+      "bytes": 283230
+    },
+    {
+      "path": "images/data_quality.png",
+      "sha256": "c827f60655dfd844de91a886eb417d5fa5fba77c24ad3900c0f8defde4ded52f",
+      "bytes": 286133
+    }
+  ],
+  "native_powerbi_rendering_verified": false
+}

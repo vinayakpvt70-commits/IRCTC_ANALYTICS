@@ -1,0 +1,328 @@
+{
+  "status": "PASS",
+  "scope": "Numeric data and formatted-label audit of the static PNG preview generator against independent CSV-derived controls; existing PNG hashes checked against generation manifest. No OCR/pixel-content validation and no native Power BI rendering or engine validation.",
+  "checked_at_utc": "2026-10-15T07:22:05.725046+00:00",
+  "source_hashes": {
+    "raw_csv_sha256": "7c95cbe3ab5a0f34bc977c1947350246da0e0823398dcb0c08d3797479596715",
+    "clean_csv_sha256": "01e05a54749d2a77096f0c3e131334cea0059028e76e97095335da08dea0b1b9",
+    "metrics_json_sha256": "8bf2446ffdb0a37df8f702b1268f5a4e0dd593bdaf324fdaf56ca0af513c1257",
+    "independent_control_json_sha256": "6073241b7f113aca4a1dc9ed7bcc4355384d33c7acb1c1802f9ffa5c943004b6",
+    "generator_sha256": "35cff69adadc2ff054ff5fcba0d990b235ac84e25a3b3297ca6f9f53dfd91268",
+    "generation_manifest_sha256": "b5ddf571036e783ebe2d0b451552e6a3278025ca5ef00a3a4bbd165a633134f2"
+  },
+  "method": "Imported generator and ran original overview/routes/quality functions with a no-output drawing sink; recorded chart arguments and original formatted text. Independently computed controls were created directly from raw/accepted CSVs, without importing the analytics pipeline.",
+  "summary": {
+    "check_groups": 27,
+    "passed_check_groups": 27,
+    "prior_independent_comparisons": 805,
+    "new_scalar_or_label_comparisons": 520,
+    "kpi_cards": 19,
+    "line_chart_points": 24,
+    "channel_stack_segments": 9,
+    "route_table_rows": 8,
+    "png_manifest_files_verified": 3,
+    "comparison_absolute_tolerance": 1e-06
+  },
+  "checks": [
+    {
+      "check": "clean_csv_hash_matches_independent_controls",
+      "status": "PASS",
+      "comparisons": 1
+    },
+    {
+      "check": "raw_csv_hash_matches_independent_controls",
+      "status": "PASS",
+      "comparisons": 1
+    },
+    {
+      "check": "prior_independent_csv_to_metrics_checks",
+      "status": "PASS",
+      "comparisons": 805,
+      "detail": {
+        "prior_check_count": 805,
+        "differences": []
+      }
+    },
+    {
+      "check": "current_metrics_hash_matches_png_generation_manifest",
+      "status": "PASS",
+      "comparisons": 1
+    },
+    {
+      "check": "png_manifest_hash:images/booking_overview.png",
+      "status": "PASS",
+      "comparisons": 1
+    },
+    {
+      "check": "png_manifest_hash:images/routes_customers.png",
+      "status": "PASS",
+      "comparisons": 1
+    },
+    {
+      "check": "png_manifest_hash:images/data_quality.png",
+      "status": "PASS",
+      "comparisons": 1
+    },
+    {
+      "check": "all_three_pages_execute_original_calculations_without_output",
+      "status": "PASS",
+      "comparisons": 27
+    },
+    {
+      "check": "text_item_count_matches_generation_manifest",
+      "status": "PASS",
+      "comparisons": 295
+    },
+    {
+      "check": "headline_numeric_calculations",
+      "status": "PASS",
+      "comparisons": 12
+    },
+    {
+      "check": "repeat_users_is_users_with_two_or_more_bookings",
+      "status": "PASS",
+      "comparisons": 1,
+      "detail": {
+        "expected_repeat_users": 199,
+        "extra_bookings_above_one_per_user": 200
+      }
+    },
+    {
+      "check": "all_kpi_display_strings_match_independent_values",
+      "status": "PASS",
+      "comparisons": 19,
+      "detail": {
+        "values": {
+          "Accepted bookings": "19,301",
+          "Recorded booking value": "INR 51.28m",
+          "Distinct users": "19,101",
+          "Distinct train numbers": "540",
+          "Mean record occupancy": "79.93%",
+          "Passengers on booking records": "38,528",
+          "Average booking value": "INR 2,656.82",
+          "Cancellation status rate": "3.78%",
+          "Users with repeat bookings": "199",
+          "Raw source records": "20,000",
+          "Exact duplicate removed": "1",
+          "Conflicting rows quarantined": "698",
+          "Conflicting booking IDs": "349",
+          "Accepted records": "19,301",
+          "Booked after travel": "11,408",
+          "Invalid chronology rate": "59.11%",
+          "Valid lead-time records": "7,893",
+          "Mean valid lead time": "77.74 days",
+          "Charge mismatches": "0"
+        },
+        "differences": {}
+      }
+    },
+    {
+      "check": "monthly_booking_trend",
+      "status": "PASS",
+      "comparisons": 12,
+      "detail": {
+        "months": [
+          "2025-01",
+          "2025-02",
+          "2025-03",
+          "2025-04",
+          "2025-05",
+          "2025-06",
+          "2025-07",
+          "2025-08",
+          "2025-09",
+          "2025-10",
+          "2025-11",
+          "2025-12"
+        ],
+        "values": [
+          1428,
+          1390,
+          1518,
+          1461,
+          1627,
+          1657,
+          1418,
+          1539,
+          1655,
+          1783,
+          2010,
+          1815
+        ]
+      }
+    },
+    {
+      "check": "monthly_chronology_percentages",
+      "status": "PASS",
+      "comparisons": 12,
+      "detail": {
+        "rounded_labels": [
+          "0%",
+          "0%",
+          "0%",
+          "0%",
+          "11%",
+          "62%",
+          "98%",
+          "100%",
+          "100%",
+          "100%",
+          "100%",
+          "100%"
+        ]
+      }
+    },
+    {
+      "check": "line_chart_scales_include_every_point",
+      "status": "PASS",
+      "comparisons": 24
+    },
+    {
+      "check": "bar_series:Routes ranked by bookings",
+      "status": "PASS",
+      "comparisons": 8,
+      "detail": {
+        "category_values": {
+          "Delhi - Mumbai": 4245,
+          "Delhi - Howrah": 3442,
+          "Mumbai - Pune": 2890,
+          "Bengaluru - Chennai": 2681,
+          "Lucknow - Delhi": 2315,
+          "Ahmedabad - Mumbai": 1390,
+          "Howrah - Puri": 1386,
+          "Hyderabad - Bengaluru": 952
+        }
+      }
+    },
+    {
+      "check": "bar_series:Recorded value by booking status",
+      "status": "PASS",
+      "comparisons": 4,
+      "detail": {
+        "category_values": {
+          "Confirmed": 42171186,
+          "RAC": 4103559,
+          "Waitlisted (WL)": 3042448,
+          "Cancelled": 1962110
+        }
+      }
+    },
+    {
+      "check": "bar_series:Value by travel class",
+      "status": "PASS",
+      "comparisons": 6,
+      "detail": {
+        "category_values": {
+          "CC": 9596587,
+          "3A": 7586370,
+          "EC": 11027836,
+          "1A": 13953193,
+          "2A": 8573184,
+          "SL": 542133
+        }
+      }
+    },
+    {
+      "check": "bar_series:Bookings by train type",
+      "status": "PASS",
+      "comparisons": 6,
+      "detail": {
+        "category_values": {
+          "Vande Bharat Express": 3303,
+          "Rajdhani Express": 3265,
+          "Duronto Express": 3245,
+          "Garib Rath Express": 3233,
+          "Shatabdi Express": 3186,
+          "Superfast / Mail Express": 3069
+        }
+      }
+    },
+    {
+      "check": "bar_series:Value by payment method",
+      "status": "PASS",
+      "comparisons": 5,
+      "detail": {
+        "category_values": {
+          "Net Banking": 10358828,
+          "Debit Card": 10386946,
+          "Credit Card": 10403234,
+          "UPI (GPay/PhonePe/Paytm)": 10112237,
+          "IRCTC iMudra / eWallet": 10018058
+        }
+      }
+    },
+    {
+      "check": "bar_series:Accepted records affected by source flags",
+      "status": "PASS",
+      "comparisons": 4,
+      "detail": {
+        "category_values": {
+          "Train metadata conflicts": 19301,
+          "Invalid chronology": 11408,
+          "Occupancy conflicts": 8639,
+          "Delay conflicts": 7145
+        }
+      }
+    },
+    {
+      "check": "route_table_all_eight_rows_and_seven_columns",
+      "status": "PASS",
+      "comparisons": 56,
+      "detail": {
+        "rows": 8,
+        "fields": [
+          "route",
+          "bookings",
+          "recorded_value_inr",
+          "value_share_pct",
+          "passengers",
+          "average_value_inr",
+          "cancelled_rate_pct"
+        ]
+      }
+    },
+    {
+      "check": "channel_type_stack_nine_currency_segments",
+      "status": "PASS",
+      "comparisons": 9
+    },
+    {
+      "check": "channel_type_stack_total_labels",
+      "status": "PASS",
+      "comparisons": 3,
+      "detail": {
+        "totals_inr": {
+          "Reserved": 34499345,
+          "Tatkal": 9281379,
+          "Premium Tatkal": 7498579
+        }
+      }
+    },
+    {
+      "check": "exact_total_and_both_reconciliation_annotations",
+      "status": "PASS",
+      "comparisons": 3,
+      "detail": {
+        "annotations": [
+          "Exact total: INR 51,279,303",
+          "20,000 - 1 - 698 = 19,301 accepted records",
+          "INR 53,055,565 - 660 - 1,775,602 = 51,279,303"
+        ]
+      }
+    },
+    {
+      "check": "source_count_and_amount_equations_balance",
+      "status": "PASS",
+      "comparisons": 2
+    },
+    {
+      "check": "all_pages_labeled_static_not_native_powerbi",
+      "status": "PASS",
+      "comparisons": 6
+    }
+  ],
+  "differences": [],
+  "native_powerbi_rendering_verified": false,
+  "native_powerbi_engine_executed": false,
+  "pixel_content_verified": false
+}
